@@ -1,0 +1,107 @@
+# XcodeGen 설정 — `xcodegen generate` 로 ExhibitMac.xcodeproj 를 만든다.
+name: ExhibitMac
+options:
+  bundleIdPrefix: kr.bongani
+  developmentLanguage: ko
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"          # ad-hoc 서명 (개발자 계정 없이 빌드)
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      ARCHS: "arm64 x86_64"          # 유니버설 (Apple 실리콘 + Intel)
+      ONLY_ACTIVE_ARCH: NO
+targets:
+  ExhibitMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: 만지지 마시오 전시
+        CFBundleDisplayName: 만지지 마시오 전시
+        CFBundleDevelopmentRegion: ko
+        CFBundleLocalizations: [ko]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconFile: AppIcon
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.education
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+        NSHumanReadableCopyright: 팀 봉가니 · 2026 ATC 「만지지 마시오」
+        NSLocalNetworkUsageDescription: 같은 Wi-Fi의 iPad 「렌즈」 앱이 이 Mac의 전시 화면과 연결되도록 로컬 네트워크에 전시 서버를 열고 알립니다.
+        NSBonjourServices:
+          - _dnt-exhibit._tcp
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+    settings:
+      base:
+        # 실행 파일·번들 이름은 ASCII(ExhibitMac) — 한글 실행 파일 이름은 codesign이 주 실행 파일로 알아보지 못한다.
+        # 배포 폴더에서는 패키지_만들기.command가 「만지지 마시오 전시.app」으로 이름을 바꾼다(화면에 보이는 이름은 CFBundleName).
+        PRODUCT_NAME: ExhibitMac
+        PRODUCT_BUNDLE_IDENTIFIER: kr.bongani.ExhibitMac
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+    postCompileScripts:
+      # 기본은 꺼짐. xcodebuild … EMBED_PUBLIC=YES 로 빌드하면 ../exhibit/public 을 앱 안(Contents/Resources/public)에도 넣는다.
+      - name: Embed public (EMBED_PUBLIC=YES)
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${EMBED_PUBLIC:-NO}" = "YES" ]; then
+            SRC="${SRCROOT}/../exhibit/public/"
+            DST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/public/"
+            echo "public 넣기: $SRC → $DST"
+            mkdir -p "$DST"
+            rsync -a --delete --exclude .DS_Store "$SRC" "$DST"
+          fi
+
+  ExhibitServer:
+    type: tool
+    platform: macOS
+    sources:
+      - path: CLI
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: ExhibitServer
+        PRODUCT_BUNDLE_IDENTIFIER: kr.bongani.ExhibitServer
+
+schemes:
+  ExhibitMac:
+    build:
+      targets:
+        ExhibitMac: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "--windowed": true
+    archive:
+      config: Release
+  ExhibitServer:
+    build:
+      targets:
+        ExhibitServer: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "--port 8820 --root ../exhibit/public --verbose": true

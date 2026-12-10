@@ -1,0 +1,11 @@
+Model Information:
+* title:	Bell of King Seongdeok
+* source:	https://sketchfab.com/3d-models/bell-of-king-seongdeok-3dd09cf0a6f848b3acfb33926fd53791
+* author:	KOREA HERITAGE SERVICE [KHS] (https://sketchfab.com/KHS_Asset)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Bell of King Seongdeok" (https://sketchfab.com/3d-models/bell-of-king-seongdeok-3dd09cf0a6f848b3acfb33926fd53791) by KOREA HERITAGE SERVICE [KHS] (https://sketchfab.com/KHS_Asset) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

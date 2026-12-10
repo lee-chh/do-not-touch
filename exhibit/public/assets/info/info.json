@@ -1,0 +1,323 @@
+{
+ "sundial": {
+  "name": "동제 일시계",
+  "alias": "앙부일구 계열 해시계(생김새 기준)",
+  "designation": null,
+  "period": null,
+  "date": null,
+  "maker": null,
+  "origin": null,
+  "museum": "국립중앙박물관(3D 데이터 공개)",
+  "size": "지름 약 24.3cm(3D 스캔 측정값)",
+  "summary": [
+   "국립중앙박물관이 3D 데이터로 공개한 「동제 일시계」로, 생김새가 앙부일구 계열이다.",
+   "만든 때와 만든 이, 원래 자리는 공개 자료에서 확인되지 않는다.",
+   "앙부일구는 1434년(세종 16) 장영실·이천·김조 등이 처음 만든 해시계다."
+  ],
+  "points": [
+   "이름 뜻: 하늘을 우러른 솥 모양 해시계(仰釜日晷)",
+   "세로 시각선으로 시각을, 가로 계절선으로 절기를 읽음",
+   "혜정교·종묘 앞에 둔 우리나라 첫 공중시계"
+  ],
+  "image": "info/sundial.jpg",
+  "imageCredit": "국립중앙박물관 3D 데이터(공공누리 제1유형)로 만든 렌더 · 사진 아님",
+  "sources": [
+   {
+    "title": "국립중앙박물관 소장품 3D 데이터 목록(7쪽, 동제 일시계)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0505000000.do?cp=7&pageSize=12"
+   },
+   {
+    "title": "국가유산포털 보물 앙부일구(국립고궁박물관) 해설 — 유형 설명용",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121108450000&pageNo=1_1_1_1"
+   }
+  ]
+ },
+ "bangasa": {
+  "name": "금동미륵보살반가사유상",
+  "alias": "금동 반가 사유상(국립중앙박물관 표기)",
+  "designation": "국보(1962-1, 옛 국보 제78호)",
+  "period": "삼국시대",
+  "date": "6세기 중엽 무렵(국가유산청 추정)",
+  "maker": "전하지 않음",
+  "origin": "출토지 전하지 않음(1912년 입수)",
+  "museum": "국립중앙박물관 상설전시관 2층 사유의 방",
+  "size": "높이 81.5cm",
+  "summary": [
+   "오른발을 왼 무릎에 얹고 손끝을 뺨에 댄 채 생각에 잠긴 보살상이다.",
+   "해와 초승달을 합친 높은 관(일월식보관)을 썼다.",
+   "속을 비우고 두께 2~4mm로 부어 만든 큰 금동불이다."
+  ],
+  "points": [
+   "반가사유 자세: 명상하는 싯다르타 태자에서 비롯, 뒤에 미륵보살로",
+   "입가의 옅은 미소, 몸 앞에서 엇갈리는 천의 자락",
+   "1963년 방사선 촬영: 속에 흠·고친 흔적 없음"
+  ],
+  "image": "info/bangasa.jpg",
+  "imageCredit": "국가유산청 국가유산포털 · 공공누리 제1유형",
+  "sources": [
+   {
+    "title": "국립중앙박물관 소장품 「금동 반가 사유상」(본관2789)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4358"
+   },
+   {
+    "title": "국가유산포털 국보 금동미륵보살반가사유상(1962-1)",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100780000&pageNo=1_1_1_1"
+   }
+  ]
+ },
+ "gima": {
+  "name": "도기 기마인물형 명기",
+  "alias": "기마 인물형 토기(국립중앙박물관 표기)",
+  "designation": "국보(옛 국보 제91호)",
+  "period": "신라",
+  "date": "5세기(국가유산청 기준)",
+  "maker": "전하지 않음",
+  "origin": "경주 금령총, 1924년 출토",
+  "museum": "국립중앙박물관 신라실",
+  "size": "주인상 높이 23.4cm · 하인상 21.3cm",
+  "summary": [
+   "말 탄 사람을 본뜬 신라 토기 한 쌍으로, 주인상과 하인상이다.",
+   "말 엉덩이 위 수구로 물을 부으면 가슴의 긴 주구로 나온다.",
+   "죽은 이의 넋을 저세상으로 이끄는 주술 용도로 본다."
+  ],
+  "points": [
+   "주인상: 삼각모·갑옷, 장니·안장 등 말갖춤을 다 갖춤",
+   "하인상: 상투에 수건, 맨 윗몸에 짐, 오른손에 방울",
+   "신라의 옷차림·무기·말갖춤을 알려 주는 자료"
+  ],
+  "image": "info/gima.jpg",
+  "imageCredit": "국가유산청 국가유산포털 · 공공누리 제1유형",
+  "sources": [
+   {
+    "title": "국립중앙박물관 소장품 「기마 인물형 토기」(본관9705)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=3802"
+   },
+   {
+    "title": "국가유산포털 국보 도기 기마인물형 명기",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100910000&pageNo=1_1_1_1"
+   }
+  ]
+ },
+ "bell": {
+  "name": "성덕대왕신종",
+  "alias": "봉덕사종 · 에밀레종",
+  "designation": "국보(옛 국보 제29호)",
+  "period": "통일신라",
+  "date": "771년(혜공왕 7)",
+  "maker": "주종대박사 박종일(명문 기록)",
+  "origin": "처음 봉덕사에 걸림, 1975년 지금 자리로",
+  "museum": "국립경주박물관 옥외전시",
+  "size": "높이 3.66m · 무게 18.9톤",
+  "summary": [
+   "경덕왕이 아버지 성덕왕을 기리려 시작해 혜공왕이 771년 완성했다.",
+   "우리나라에 남아 있는 가장 큰 종이다.",
+   "몸통 앞뒤에 1,000자가 넘는 글(명문)이 새겨져 있다."
+  ],
+  "points": [
+   "꼭대기 음통: 우리나라 종에만 있는 소리 대롱",
+   "향로를 받든 비천상 4구와 연꽃 당좌 2곳",
+   "종 입구가 꽃잎처럼 8번 굽이치는 드문 모양"
+  ],
+  "image": "info/bell.jpg",
+  "imageCredit": "국가유산청 국가유산포털 · 공공누리 제1유형",
+  "sources": [
+   {
+    "title": "국가유산포털 국보 성덕대왕신종",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700290000&pageNo=1_1_1_1"
+   },
+   {
+    "title": "국립경주박물관 상설전시 옥외전시(성덕대왕신종)",
+    "url": "https://gyeongju.museum.go.kr/kor/html/sub02/0201.html?mode=VD&d_mng_no=14"
+   },
+   {
+    "title": "국립경주박물관 「성덕대왕신종 탑본 전시」(2006)",
+    "url": "https://gyeongju.museum.go.kr/_prog/bbs/?mode=V&site_dvs_cd=kor&menu_dvs_cd=0701&code=0701&no=2328"
+   }
+  ]
+ },
+ "incense": {
+  "name": "청자 투각칠보문뚜껑 향로",
+  "alias": "청자 투각 칠보무늬 향로(국립중앙박물관 표기)",
+  "designation": "국보(옛 국보 제95호)",
+  "period": "고려",
+  "date": "12세기",
+  "maker": "전하지 않음",
+  "origin": "개성 부근(국립중앙박물관 기록)",
+  "museum": "국립중앙박물관",
+  "size": "전체 높이 15.3cm",
+  "summary": [
+   "고려 전기 청자 향로로, 뚜껑·몸통·받침 세 부분으로 되어 있다.",
+   "구멍을 뚫은 둥근 뚜껑으로 향 연기가 퍼져 나오게 했다.",
+   "받침은 토끼 세 마리가 등으로 떠받친다."
+  ],
+  "points": [
+   "칠보무늬를 뚫은 공 모양 뚜껑, 교차점마다 흰 점",
+   "여러 겹 국화잎이 감싼 화로 모양 몸통",
+   "음각·양각·투각·퇴화·상감·첩화를 한 그릇에"
+  ],
+  "image": "info/incense.jpg",
+  "imageCredit": "국가유산청 국가유산포털 · 공공누리 제1유형",
+  "sources": [
+   {
+    "title": "국립중앙박물관 소장품 「청자 투각 칠보무늬 향로」(덕수2990)",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=1227"
+   },
+   {
+    "title": "국가유산포털 국보 청자 투각칠보문뚜껑 향로",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100950000&pageNo=1_1_1_1"
+   }
+  ]
+ },
+ "yeonga": {
+  "name": "금동연가7년명여래입상",
+  "alias": "연가칠년명 금동불입상(국립중앙박물관 명칭)",
+  "designation": "국보 (옛 국보 제119호)",
+  "period": "삼국시대 고구려",
+  "date": "연가 7년 기미년(539년으로 봄)",
+  "maker": "평양 동사 주지 경·제자 승연 등 40인(명문)",
+  "origin": "경남 의령, 1963년 돌무더기 속에서 발견",
+  "museum": "국립중앙박물관 고구려실 (신수853)",
+  "size": "전체 높이 16.2cm",
+  "summary": [
+   "광배 뒷면 글에 따르면 고구려 평양 동사에서 만든 천불 가운데 하나다.",
+   "고구려에서 만들었지만 옛 신라 땅인 경남 의령에서 발견됐다.",
+   "만든 해를 알 수 있는 불상 가운데 가장 오래된 불상이다."
+  ],
+  "points": [
+   "광배 뒷면 4행 47자: 천불 중 제29불 '인현의불'",
+   "도금까지 거의 온전히 남은 드문 불상",
+   "좌우로 뻗친 옷자락·불꽃무늬 광배, 북위 양식 영향"
+  ],
+  "image": "info/yeonga.jpg",
+  "imageCredit": "국립중앙박물관 · 공공누리 제1유형(출처표시), 위키미디어 커먼즈 경유",
+  "sources": [
+   {
+    "title": "국가유산포털 · 국보 금동연가7년명여래입상",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111101190000&pageNo=1_1_1_1"
+   },
+   {
+    "title": "국립중앙박물관 소장품 · 연가칠년명 금동불입상(신수853)",
+    "url": "https://www.museum.go.kr/site/main/relic/search/view?relicId=1955"
+   }
+  ]
+ },
+ "chart": {
+  "name": "천상열차분야지도 각석",
+  "alias": "천상열차분야지도",
+  "designation": "국보 (옛 국보 제228호)",
+  "period": "조선",
+  "date": "태조 4년(1395)",
+  "maker": "태조의 명, 권근·유방택 등 11명 참여",
+  "origin": "원래 설치 장소는 공식 해설에 없음",
+  "museum": "국립고궁박물관 과학문화실 (창덕12937)",
+  "size": "높이 211cm · 너비 123cm · 두께 12cm",
+  "summary": [
+   "태조가 조선 건국이 하늘의 뜻임을 알리려고 만든 돌 천문도다.",
+   "고구려 천문도 탁본을 바탕으로 달라진 별 위치를 고쳐 새겼다.",
+   "중국 남송 『순우천문도』 다음으로 세계에서 두 번째로 오래된 석각 천문도다."
+  ],
+  "points": [
+   "별 1,467개를 점으로, 밝기에 따라 크기를 달리 새김",
+   "안쪽 원은 1년 내내 보이는 별, 바깥은 계절 별자리",
+   "닳아서 숙종 13년(1687) 다른 돌에 다시 새김(보물 복각석)"
+  ],
+  "image": "info/chart.jpg",
+  "imageCredit": "국가유산청 국가유산포털(출처: 국립고궁박물관) · 공공누리 제1유형(출처표시)",
+  "sources": [
+   {
+    "title": "국가유산포털 · 국보 천상열차분야지도 각석",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111102280000&pageNo=1_1_1_1"
+   },
+   {
+    "title": "국립고궁박물관 지정문화유산 · 천상열차분야지도 각석",
+    "url": "https://www.gogung.go.kr/gogung/pgm/psgudMng/appointView.do?psgudSn=357802&menuNo=800067&gubunCd=PSGUD_006"
+   },
+   {
+    "title": "국립고궁박물관 상설전시 · 과학문화",
+    "url": "https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800049"
+   },
+   {
+    "title": "국가유산포털 · 보물 복각천상열차분야지도 각석",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121108370000&pageNo=1_1_1_1"
+   }
+  ]
+ },
+ "crown": {
+  "name": "천마총 금관",
+  "alias": "금관(국립경주박물관 소장품 명칭)",
+  "designation": "국보 (옛 국보 제188호)",
+  "period": "삼국시대 신라",
+  "date": "6세기",
+  "maker": "전하지 않음",
+  "origin": "경주 천마총(옛 경주 제155호 무덤), 1973년 발굴",
+  "museum": "국립경주박물관 신라역사관 (경주2274)",
+  "size": "높이 32.5cm",
+  "summary": [
+   "1973년 천마총 발굴 때 묻힌 사람이 쓴 채로 발견된 금관이다.",
+   "둥근 테에 나뭇가지 모양 3개와 사슴뿔 모양 2개를 세운 전형적인 신라 금관이다.",
+   "곱은옥과 둥근 달개를 금실로 매달아 온통 꾸몄다."
+  ],
+  "points": [
+   "나뭇가지 모양 장식이 4단, 이전 금관의 3단보다 늘어남",
+   "양옆에 펜촉 모양 끝장식이 달린 드리개 한 쌍",
+   "무덤 이름은 함께 나온 천마도에서 붙음"
+  ],
+  "image": "info/crown.jpg",
+  "imageCredit": "국립중앙박물관 · 공공누리 제1유형(출처표시), 위키미디어 커먼즈 경유",
+  "sources": [
+   {
+    "title": "국가유산포털 · 국보 천마총 금관",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113701880000&pageNo=1_1_1_1"
+   },
+   {
+    "title": "국립경주박물관 국보/보물 · 금관(경주2274)",
+    "url": "https://gyeongju.museum.go.kr/kor/html/sub04/0402.html?mode=V&dvs_code=&mng_no=59&GotoPage=1"
+   },
+   {
+    "title": "국립경주박물관 신라 황금 문화유산 · 천마총 금관",
+    "url": "https://gyeongju.museum.go.kr/kor/html/sub04/0403.html?mode=V&no=5052"
+   }
+  ]
+ },
+ "clepsydra": {
+  "name": "창경궁 자격루 누기",
+  "alias": "자격루(박물관 명칭: 창경궁 자격루 항아리)",
+  "designation": "국보 (옛 국보 제229호)",
+  "period": "조선",
+  "date": "중종 31년(1536)",
+  "maker": "수수호에 참여자 12명 새김 · 첫 자격루는 장영실",
+  "origin": "창경궁에 설치, 덕수궁을 거쳐 옮겨 옴",
+  "museum": "국립고궁박물관 과학문화실 (창경2)",
+  "size": "대파수호 지름 93.5cm · 높이 70cm",
+  "summary": [
+   "그릇에 일정하게 흘러드는 물의 양으로 시간을 재는 물시계의 일부다.",
+   "세종 16년(1434) 장영실이 처음 만든 자격루는 전하지 않는다.",
+   "1536년 창경궁에 둔 자격루의 물그릇 다섯 점이 남았다."
+  ],
+  "points": [
+   "남은 것: 파수호 3점(대·중·소)과 수수호 2점",
+   "종·징·북을 울리던 시보 장치는 없어지고 물통만 남음",
+   "대파수호에 제작 시기 '嘉靖丙申六月 日造' 은입사"
+  ],
+  "image": "info/clepsydra.jpg",
+  "imageCredit": "국가유산청 국가유산포털(출처: 국립고궁박물관) · 공공누리 제1유형(출처표시)",
+  "sources": [
+   {
+    "title": "국가유산포털 · 국보 창경궁 자격루 누기",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111102290000&pageNo=1_1_1_1"
+   },
+   {
+    "title": "국립고궁박물관 지정문화유산 · 창경궁 자격루 항아리",
+    "url": "https://www.gogung.go.kr/gogung/pgm/psgudMng/appointView.do?psgudSn=370348&menuNo=800067&gubunCd=PSGUD_006"
+   },
+   {
+    "title": "국립고궁박물관 상설전시 · 과학문화",
+    "url": "https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800049"
+   },
+   {
+    "title": "국가유산청 전시유물 설명자료(복원 자격루 항목, PDF)",
+    "url": "https://www.khs.go.kr/newsBbz/FileDown.do?id=TVRVMU9EWT0%3D"
+   }
+  ]
+ }
+}

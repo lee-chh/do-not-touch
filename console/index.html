@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만지지 마시오 콘솔</title>
+<style>
+:root{--ink:#1d1c1a;--paper:#f2ede3;--ivory:#e8e1d2;--gray:#7a7368;--line:#cfc6b4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif}
+header{padding:20px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+section{background:var(--ivory);border:1px solid var(--line);padding:16px}
+h2{font-size:16px;margin:0 0 10px}
+.big{font-size:28px;font-weight:600}
+.muted{color:var(--gray)}
+button,label.btn{background:var(--ink);color:var(--paper);border:0;padding:8px 14px;cursor:pointer;font:inherit}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px}
+.bars div{flex:1;background:var(--ink);min-height:1px;position:relative}
+.bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--gray)}
+.wide{grid-column:1/-1}
+</style>
+</head>
+<body>
+<header>
+  <h1>만지지 마시오 콘솔</h1>
+  <span id="src" class="muted">로그인하면 서버 기록이 보입니다.</span>
+  <form id="login" style="display:flex;gap:6px"><input id="email" type="email" placeholder="이메일" required style="padding:7px"><input id="pw" type="password" placeholder="비밀번호" required style="padding:7px"><button>로그인</button></form>
+  <button id="logout" hidden>로그아웃</button>
+  <label class="btn">기록 파일 열기<input id="file" type="file" accept=".jsonl" multiple hidden></label>
+</header>
+<main>
+  <section><h2>지금 상태</h2><div id="status" class="big">-</div><div id="statusSub" class="muted"></div></section>
+  <section><h2>iPad 연결</h2><div id="lens" class="big">-</div><div id="lensSub" class="muted"></div></section>
+  <section><h2>외장 디스플레이</h2><div id="disp" class="big">-</div><div id="dispSub" class="muted"></div></section>
+  <section><h2>관람</h2><div id="visits" class="big">-</div><div id="visitsSub" class="muted"></div></section>
+  <section class="wide"><h2>시간대별 관람 시작</h2><div id="hourly" class="bars"></div><div style="height:20px"></div></section>
+  <section class="wide"><h2>작품별 열람</h2><table id="rooms"><thead><tr><th>작품</th><th>열람 수</th><th>평균 머문 시간</th><th>총 머문 시간</th></tr></thead><tbody></tbody></table></section>
+  <section class="wide"><h2>방명록</h2><table id="guest"><thead><tr><th>시각</th><th>이름</th><th>글</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script type="module">
+import { hoursStatus } from './schedule.js';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const NAMES = { bangasa:'반가사유상', gima:'기마인물형 토기', bell:'성덕대왕신종', sundial:'앙부일구', incense:'백제 금동대향로', yeonga:'연가7년명 불상', chart:'천상열차분야지도', crown:'금관', clepsydra:'자격루' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+
+function renderStatus() {
+  const s = hoursStatus(Date.now());
+  document.getElementById('status').textContent = s.open ? '전시 중' : (s.ended ? '전시 끝남' : '마감');
+  document.getElementById('statusSub').textContent = s.open ? `오늘 ${s.closeAt}에 닫힙니다.` : (s.ended ? '모든 일정이 끝났습니다.' : `다음 개장은 ${s.next.label} ${s.next.open}입니다.`);
+}
+
+export function render(events, guest) {
+  const alive = events.filter((e) => e.type === 'alive' || e.type === 'lens').at(-1);
+  const lensN = alive ? (alive.type === 'lens' ? alive.n : alive.lens) : null;
+  const lastAt = events.at(-1)?.at;
+  const ageMin = lastAt ? Math.round((Date.now() - Date.parse(String(lastAt).replace(' ', 'T') + '+09:00')) / 60e3) : null;
+  document.getElementById('lens').textContent = lensN == null ? '-' : (lensN > 0 ? `연결됨 ${lensN}대` : '연결 안 됨');
+  document.getElementById('lensSub').textContent = alive ? `${alive.at} 기준입니다. 전시 맥의 마지막 기록은 ${ageMin}분 전입니다.` : '기록이 없습니다.';
+  const starts = events.filter((e) => e.type === 'visit_start');
+  const ends = events.filter((e) => e.type === 'visit_end');
+  const avg = ends.length ? Math.round(ends.reduce((a, e) => a + (e.dur || 0), 0) / ends.length) : 0;
+  document.getElementById('visits').textContent = `${starts.length}회`;
+  document.getElementById('visitsSub').textContent = ends.length ? `끝까지 마친 관람 ${ends.length}회, 평균 ${Math.floor(avg / 60)}분 ${avg % 60}초입니다.` : '끝까지 마친 관람 기록은 아직 없습니다.';
+
+  const byHour = new Array(24).fill(0);
+  for (const e of starts) byHour[Number(String(e.at).slice(11, 13))]++;
+  const lo = 9, hi = 21, max = Math.max(1, ...byHour.slice(lo, hi + 1));
+  document.getElementById('hourly').innerHTML = byHour.slice(lo, hi + 1).map((n, i) => `<div style="height:${(n / max) * 100}%" title="${lo + i}시 ${n}회"><span>${lo + i}</span></div>`).join('');
+
+  const rooms = {};
+  for (const e of events.filter((e) => e.type === 'room_exit')) {
+    const r = (rooms[e.id] ??= { n: 0, t: 0 }); r.n++; r.t += e.dur || 0;
+  }
+  document.querySelector('#rooms tbody').innerHTML = Object.entries(rooms).sort((a, b) => b[1].n - a[1].n)
+    .map(([id, r]) => `<tr><td>${esc(NAMES[id] || id)}</td><td>${r.n}</td><td>${Math.round(r.t / r.n)}초</td><td>${Math.round(r.t / 60)}분</td></tr>`).join('') || '<tr><td colspan="4" class="muted">기록이 없습니다.</td></tr>';
+
+  document.querySelector('#guest tbody').innerHTML = guest.slice().reverse()
+    .map((g) => `<tr><td>${esc(g.ts || g.at)}</td><td>${esc(g.name)}</td><td>${esc(g.message)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">글이 없습니다.</td></tr>';
+}
+
+const parse = (txt) => txt.split('\n').filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+document.getElementById('file').addEventListener('change', async (ev) => {
+  let events = [], guest = [];
+  for (const f of ev.target.files) {
+    const rows = parse(await f.text());
+    if (rows.some((r) => 'message' in r)) guest = guest.concat(rows); else events = events.concat(rows);
+  }
+  document.getElementById('src').textContent = `불러온 기록 ${events.length}줄, 방명록 ${guest.length}개`;
+  render(events, guest);
+});
+async function pullAll(table, cols) {
+  let out = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from(table).select(cols).order('at').range(from, from + 999);
+    if (error) throw error; out = out.concat(data); if (data.length < 1000) return out;
+  }
+}
+async function loadRemote() {
+  try {
+    const ev = (await pullAll('events', 'data')).map((r) => r.data);
+    const gb = await pullAll('guestbook', 'at,name,message');
+    document.getElementById('src').textContent = `서버 기록 ${ev.length}줄, 방명록 ${gb.length}개 (1분마다 새로 고침)`;
+    render(ev, gb);
+    const { data: dv } = await sb.from('devices').select('last_seen,state').limit(1);
+    const d = dv?.[0], scr = d?.state?.screens;
+    if (!scr) { document.getElementById('disp').textContent = '-'; document.getElementById('dispSub').textContent = '전시 맥이 아직 화면 정보를 보내지 않았습니다(새 버전 설치 후 표시).'; }
+    else {
+      const ext = scr.filter((x) => !x.builtin);
+      const ago = Math.round((Date.now() - Date.parse(d.last_seen)) / 60e3);
+      document.getElementById('disp').textContent = ext.length ? `연결됨 ${ext.length}대` : '연결 안 됨';
+      document.getElementById('dispSub').textContent = (ext.length ? ext.map((x) => `${x.name} ${x.w}×${x.h}`).join(', ') + ' · ' : '') + `${ago}분 전 기준입니다.`;
+    }
+  } catch (e) { document.getElementById('src').textContent = '서버에서 기록을 읽지 못했습니다: ' + e.message; }
+}
+let timer = 0;
+async function onSession(session) {
+  document.getElementById('login').style.display = session ? 'none' : 'flex';
+  document.getElementById('logout').hidden = !session;
+  clearInterval(timer);
+  if (session) { await loadRemote(); timer = setInterval(loadRemote, 60e3); }
+}
+sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => onSession(session), 0); });   // 콜백 안에서 바로 기다리면 supabase-js가 멈춘다
+document.getElementById('login').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('email').value, password: document.getElementById('pw').value });
+  document.getElementById('src').textContent = error ? '로그인하지 못했습니다. 이메일과 비밀번호를 확인해 주세요.' : '로그인했습니다.';
+});
+document.getElementById('logout').addEventListener('click', () => sb.auth.signOut());
+renderStatus(); setInterval(renderStatus, 30e3);
+render([], []);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Model Information:
+* title:	Clepsydra of Changgyeonggung Palace
+* source:	https://sketchfab.com/3d-models/clepsydra-of-changgyeonggung-palace-fae0aaa386aa4889903534e8166f7cbd
+* author:	Cultural Heritage Administration (https://sketchfab.com/CHA_Asset)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Clepsydra of Changgyeonggung Palace" (https://sketchfab.com/3d-models/clepsydra-of-changgyeonggung-palace-fae0aaa386aa4889903534e8166f7cbd) by Cultural Heritage Administration (https://sketchfab.com/CHA_Asset) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+변경 사항(이 전시용): Blender로 m 단위·원점(받침 바닥 중심)·방향(+Y 위, 수수호 쪽 +Z)을 맞추고, 그릇별로 메시를 나누고, 삼각형을 약 14만 개로 줄이고, 텍스처를 줄이고(색 2048, 노멀·거칠기 1024 JPEG) 스펙큘러 맵을 뺐습니다.

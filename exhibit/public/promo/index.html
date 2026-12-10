@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>만지지 마시오 · promo</title>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+@font-face{font-family:Cheongdo;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/CHEONGDOM-Medium.woff2) format('woff2')}
+@font-face{font-family:Kanibuk;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.5/Kanibuk.woff) format('woff')}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0e0a09;color:#ece4d8;font-family:Kanibuk}
+#gl,#ui,#fade{position:absolute;inset:0}
+#ui>div{position:absolute;inset:0;display:none}
+.center{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gold{color:#d6aa6e}.mut{color:#cdbca8}
+.tt{display:flex;align-items:center;gap:44px}.tt span{font-family:Cheongdo;color:#f3ebdd;line-height:1}
+#fade{background:#0e0a09;pointer-events:none}
+.h{opacity:0}
+</style></head><body>
+<div id="gl"></div>
+<div id="ui">
+  <div id="uTitle"><div class="tt" id="ttA"><span style="font-size:150px">만지지</span><img src="icon.png" style="width:230px;height:230px"><span style="font-size:150px">마시오</span></div><div class="gold" id="dnt" style="margin-top:56px;font-size:38px;letter-spacing:16px"></div></div>
+  <div id="uText"><div class="mut" id="txt" style="font-size:56px;line-height:1.9"></div><div class="gold" id="txt2" style="font-size:88px;margin-top:44px"></div></div>
+  <div id="uArt"><div style="position:absolute;left:1060px;top:0;bottom:0;width:840px;display:flex;flex-direction:column;justify-content:center">
+    <div class="gold" id="no" style="font-size:28px;letter-spacing:6px;font-family:'Apple SD Gothic Neo',sans-serif;font-weight:500"></div>
+    <div class="gold" id="rule" style="font-size:84px;margin-top:22px;line-height:1.15;white-space:nowrap"></div>
+    <div id="name" style="font-size:52px;margin-top:34px"></div></div></div>
+  <div id="uEnd"><div class="tt" id="ttB"><span style="font-size:120px">만지지</span><img src="icon.png" style="width:180px;height:180px"><span style="font-size:120px">마시오</span></div>
+    <div id="team" style="margin-top:60px;font-size:44px"></div><div class="gold" id="date" style="margin-top:22px;font-size:32px;letter-spacing:4px;font-family:'Apple SD Gothic Neo',sans-serif"></div></div>
+</div>
+<div id="fade"></div>
+<script type="module" src="./promo.js"></script>
+</body></html>

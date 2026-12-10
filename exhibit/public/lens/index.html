@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>만지지 마시오 · 렌즈</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+  @font-face{font-family:"Kanibuk";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.5/Kanibuk.woff") format("woff");font-display:block}
+  html,body{margin:0;height:100%;background:transparent;color:#f1e4d2;font-family:"Kanibuk", "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+  body.nonative,body.nocam{background:radial-gradient(ellipse at 50% 60%,#2a110a 0%,#120604 55%,#060302 100%)}
+  canvas{display:block;position:fixed;left:0;top:0;touch-action:none}
+  body.quad #vig{opacity:0}
+  #hud{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 22px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:40}
+  #hud .rule{font-size:12px;letter-spacing:.4em;color:#ffb270;text-shadow:0 1px 6px #000}
+  #hud h1{font-size:20px;font-weight:500;margin:4px 0 0;text-shadow:0 1px 8px #000}
+  #dot{width:9px;height:9px;border-radius:50%;background:#5a3a2a;flex:none}
+  #dot.on{background:#ffb060;box-shadow:0 0 8px #ffb060}
+  /* 오른쪽 위 공용 단추: 전시 이름표처럼 얇은 금빛 테두리 */
+  .hb{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px 0 15px;border-radius:10px;border:1px solid rgba(255,200,140,.42);background:rgba(16,10,6,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3dcbc;font:400 16px/1 "Kanibuk","Apple SD Gothic Neo",sans-serif;letter-spacing:.1em;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+  .hb:active{background:rgba(70,40,18,.75);border-color:#ffc27a}
+  .hb svg{width:18px;height:18px;flex:none;fill:none;stroke:#ffc27a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .hb[hidden]{display:none}
+  /* 체험을 마친 뒤 「갤러리로」 유도: 금빛 숨쉬기 + 확인 창 */
+  #exitBtn.nudge{animation:nudge 1.6s ease-in-out infinite;border-color:#ffc27a}
+  @keyframes nudge{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(255,190,110,0)}50%{transform:scale(1.1);box-shadow:0 0 22px rgba(255,190,110,.75)}}
+  #doneAsk{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;flex-direction:column;gap:26px;background:rgba(7,4,2,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;word-break:keep-all;padding:0 30px}
+  #doneAsk.on{display:flex}
+  #doneAsk p{margin:0;font-size:24px;line-height:1.6;color:#f6e3c6}
+  #doneAsk .row{display:flex;gap:18px}
+  #doneAsk .hb{height:58px;padding:0 34px;font-size:19px}
+  #doneAsk .hb.yes{background:rgba(120,70,26,.85);border-color:#ffc27a}
+  /* 줄바꿈: 낱말 중간에서 끊지 않는다 */
+  #hud,#hint,#panel,#idle,#info{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+  #hud h1,#idle h2{text-wrap:balance}
+  /* 자세히(유물 정보) */
+  #info{position:fixed;inset:0;z-index:900;display:flex;justify-content:center;background:rgba(7,4,2,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
+  #info.on{opacity:1;pointer-events:auto}
+  #info .sheet{width:min(760px,92vw);height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(70px,calc(env(safe-area-inset-top) + 64px)) 4px 60px;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+  #info .close{position:fixed;right:22px;top:max(14px,env(safe-area-inset-top));z-index:901}
+  #info figure{margin:0 0 22px;text-align:center}
+  #info figure img{max-width:100%;max-height:44vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6);border:1px solid rgba(255,200,140,.2)}
+  #info figcaption{font-size:11px;color:#9b876e;margin-top:8px}
+  #info .rule{font-size:12px;letter-spacing:.45em;color:#ffb270}
+  #info h2{font-size:30px;font-weight:500;margin:8px 0 2px;line-height:1.3;text-wrap:balance}
+  #info .alias{font-size:15px;color:#d9c3a8}
+  #info .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  #info .chips span{font-size:13px;color:#ffe2bd;border:1px solid rgba(255,200,140,.4);border-radius:999px;padding:5px 12px;background:rgba(60,32,14,.45)}
+  #info dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 22px;padding:16px 18px;border-radius:12px;background:rgba(30,18,10,.6);border:1px solid rgba(255,200,140,.18);font-size:16px;line-height:1.5}
+  #info dt{color:#ffc27a;white-space:nowrap}
+  #info dd{margin:0;color:#f1e4d2}
+  #info .sum p{font-size:17px;line-height:1.75;margin:0 0 10px;color:#f1e4d2}
+  #info h3{font-size:14px;letter-spacing:.3em;color:#ffb270;font-weight:400;margin:22px 0 10px}
+  #info ul{margin:0;padding:0;list-style:none}
+  #info li{position:relative;padding-left:18px;font-size:16px;line-height:1.65;margin-bottom:8px;color:#efdcc4}
+  #info li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#ffb060}
+  #info .src{font-size:12px;color:#9b876e;line-height:1.6;margin-top:24px;word-break:break-all}
+  #hint{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:15px;color:#ffe1b8;text-shadow:0 1px 8px #000;pointer-events:none;z-index:5;letter-spacing:.05em;transition:opacity .4s}
+  #panel{position:fixed;left:50%;transform:translateX(-50%);bottom:max(70px,env(safe-area-inset-bottom));width:min(86vw,720px);background:rgba(10,6,4,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,214,170,.25);border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.7;color:#f1e4d2;display:none;z-index:6;pointer-events:none}
+  #panel.on{display:block}
+  #idle{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:4;pointer-events:none;text-shadow:0 1px 8px #000;transition:opacity .4s}
+  #idle .t{font-size:13px;letter-spacing:.5em;color:#ffb270}#idle h2{font-size:22px;font-weight:500;margin:0}#idle .n{font-size:13px;color:#d9c3a8}
+  #idle.off{opacity:0}
+  #idleH{transition:color .3s}
+  /* 관람 시간이 아닐 때 */
+  #closedL{position:fixed;inset:0;z-index:960;display:none;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 42%,#1c0e07,#050302 72%);word-break:keep-all;padding:0 30px}
+  #closedL.on{display:flex}
+  #closedL .rule{font-size:13px;letter-spacing:.5em;color:#ffb270}
+  #closedL h2{font-size:28px;font-weight:500;margin:14px 0 8px;text-wrap:balance}
+  #closedL .next{font-size:17px;color:#ffe2bd;margin-bottom:24px}
+  #closedL ul{list-style:none;margin:0 auto;padding:14px 24px;display:inline-block;border:1px solid rgba(255,200,140,.3);border-radius:12px;background:rgba(30,18,10,.55)}
+  #closedL li{font-size:15px;color:#e8d3b6;line-height:1.9}
+  /* 모니터 튜토리얼 ④: iPad 화면을 눌러 보기 */
+  #tutTap{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;background:rgba(8,4,2,.94)}
+  #tutTap[hidden]{display:none}
+  #tutTap button{position:relative;width:230px;height:230px;border-radius:50%;border:2px solid rgba(255,214,170,.9);background:radial-gradient(circle,#c98447,#6e3416 72%);color:#fff6e8;font:600 26px/1.35 system-ui,-apple-system,sans-serif;letter-spacing:.04em;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;box-shadow:0 0 40px rgba(255,170,90,.45)}
+  #tutTap button::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,200,140,.8);animation:tring 1.6s ease-out infinite}
+  @keyframes tring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  #tutTap .note{font-size:17px;color:#ffe1b8;text-shadow:0 1px 6px #000}
+  #tutTap.ok button{background:radial-gradient(circle,#f0c97a,#a0642a 72%);border-color:#ffe2a8;color:#2a1608;box-shadow:0 0 50px rgba(240,190,100,.55)}
+  #vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+  #debug{position:fixed;left:10px;bottom:10px;font:11px/1.3 ui-monospace,monospace;color:#9b876e;z-index:7;display:none;white-space:pre}
+
+  /* ===== 11-26 디자인 정리: 알약·블러·금테·주황 글자·자간 머리말·빛나기 효과 걷어 내고 한지·먹·옻칠 나무 느낌의 각진 면으로 ===== */
+  :root{--ink:#16110d;--lacquer:#2a1d15;--paper:#ebe3d3;--paper2:#cfc4b2;--ash:#9a8f80;--line:rgba(235,227,211,.16)}
+  #hud .rule{display:none}
+  #hud h1{color:var(--paper);letter-spacing:.02em}
+  .hb{height:40px;padding:0 16px;border:0;border-radius:2px;background:linear-gradient(180deg,#30221a,#211710);box-shadow:inset 0 1px 0 rgba(235,227,211,.08),0 2px 0 rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--paper);font-size:16px;letter-spacing:.04em}
+  .hb svg{display:none}
+  .hb:active{background:#3a2a1f}
+  #hint{color:var(--paper);letter-spacing:.02em}
+  #panel{border:0;border-radius:2px;background:rgba(22,17,13,.9);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+  #panel b{color:#fff}
+  #idle .t{display:none}
+  #idle h2{color:var(--paper)}#idle .n{color:var(--ash)}
+  #dot.on{background:var(--paper2);box-shadow:none}
+  /* 자세히 */
+  #info{background:rgba(14,10,8,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #info figure img{border-radius:0;border:0;box-shadow:none}
+  #info .rule{display:none}
+  #info h2{color:var(--paper)}#info .alias{color:var(--ash)}
+  #info .chips span{border:0;border-radius:0;padding:0;background:none;color:var(--paper2)}
+  #info .chips span+span::before{content:"";display:inline-block;width:1px;height:12px;background:var(--line);margin:0 12px 0 4px;vertical-align:-1px}
+  #info dl{border:0;border-radius:0;background:none;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #info dt{color:var(--ash)}#info dd{color:var(--paper)}
+  #info .sum p{color:var(--paper)}
+  #info h3{color:var(--ash);letter-spacing:.04em;font-size:15px}
+  #info li{color:var(--paper2)}#info li::before{background:var(--ash);border-radius:0;width:4px;height:4px}
+  /* 튜토리얼 ④ */
+  #tutTap button{width:220px;height:220px;border:0;border-radius:2px;background:linear-gradient(180deg,#30221a,#1c130d);color:var(--paper);box-shadow:0 0 0 8px rgba(235,227,211,.05);font-size:24px}
+  #tutTap button::after{display:none}
+  #tutTap.ok button{background:#3a2a1f;color:var(--paper);box-shadow:none;border:0}
+  #tutTap .note{color:var(--paper2)}
+  /* 마감 */
+  #closedL .rule{display:none}
+  #closedL h2{color:var(--paper)}#closedL .next{color:var(--paper2)}
+  #closedL ul{border:0;border-radius:0;background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #closedL li{color:var(--paper2)}
+  /* 장면이 만드는 단추·상자(인라인 스타일)도 같은 재질로 */
+  body > button, body > div button{border-radius:2px !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+</style>
+</head>
+<body>
+<div id="vig"></div>
+<svg id="quadOutline" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s" preserveAspectRatio="none"><polygon points="0,0 0,0 0,0 0,0" fill="none" stroke="#ffc466" stroke-width="2" stroke-dasharray="10 8" opacity=".85"/></svg>
+<div id="hud"><div><div class="rule" id="hRule">만지지 마시오</div><h1 id="hTitle"></h1></div><div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div style="display:flex;align-items:center;gap:12px"><button id="infoBtn" class="hb" type="button" hidden><svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 8h7M6.5 11h7M6.5 14h4"/></svg>자세히</button><button id="exitBtn" class="hb" type="button" hidden><svg viewBox="0 0 20 20"><path d="M3.5 17V9.2a6.5 6.5 0 0 1 13 0V17"/><path d="M7.5 17v-6.2a2.5 2.5 0 0 1 5 0V17"/><path d="M2 17h16"/></svg>갤러리로</button><div id="dot"></div></div><div id="quadLabel" style="font-size:11px;color:#d9c3a8;margin-top:6px;letter-spacing:.1em;text-shadow:0 1px 6px #000"></div></div></div>
+<div id="idle"><div class="t">만지지 마시오</div><h2 id="idleH">모니터에서 유물을 선택하세요</h2><div class="n" id="idleNote">선택한 유물이 여기 나타납니다</div></div>
+<div id="info" aria-hidden="true"><button class="hb close" type="button" id="infoClose"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>닫기</button><div class="sheet" id="infoSheet"></div></div>
+<div id="closedL"><div><div class="rule">만지지 마시오</div><h2 id="clT">지금은 관람 시간이 아닙니다</h2><div class="next" id="clN"></div><ul id="clH"></ul></div></div>
+<div id="tutTap" hidden><button type="button" id="tutBtn">여기를<br>누르세요</button><div class="note" id="tutNote">모니터 안내 4단계</div></div>
+<div id="hint"></div>
+<div id="panel"></div>
+<div id="debug"></div>
+<script type="module" src="./app.js"></script>
+<div id="doneAsk" aria-hidden="true"><p id="doneMsg"></p><div class="row"><button class="hb yes" type="button" id="doneYes">예, 갤러리로</button><button class="hb" type="button" id="doneNo">아니오, 더 볼게요</button></div></div>
+</body>
+</html>

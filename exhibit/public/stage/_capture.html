@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>만지지 마시오 · 모니터</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+  @font-face{font-family:"Kanibuk";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.5/Kanibuk.woff") format("woff");font-display:block}
+  html{background:#000}
+  html,body{margin:0;height:100%;background:#050302;color:#f1e4d2;font-family:"Kanibuk", "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;cursor:none}
+  body.showcursor{cursor:default}
+  body.rot{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+  body.rotccw{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(-90deg) translateX(-100%)}
+  #cursor{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;z-index:50;background:radial-gradient(circle,rgba(255,225,180,.95) 0 5px,rgba(255,200,140,.35) 6px 12px,rgba(255,190,120,0) 22px);box-shadow:0 0 0 1.5px rgba(255,220,180,.55);transition:transform .12s;opacity:0}
+  #cursor.on{opacity:1}#cursor.down{transform:scale(.8)}
+  #orient{position:fixed;right:28px;top:48px;z-index:8;font:12px/1 inherit;letter-spacing:.15em;color:#d9c3a8;background:rgba(20,12,8,.6);border:1px solid rgba(255,214,170,.3);border-radius:999px;padding:8px 14px;cursor:pointer;pointer-events:auto}
+  #orient:hover{border-color:#ffb270;color:#ffd9a0}
+  .fid{display:none;position:fixed;width:var(--fid,150px);height:var(--fid,150px);z-index:7;pointer-events:none;image-rendering:pixelated;border-radius:6px;opacity:.96}
+  body.markers .fid{display:block}
+  #fid1{left:14px;top:14px}#fid2{right:14px;top:14px}#fid3{right:14px;bottom:14px}#fid4{left:14px;bottom:14px}
+  canvas{display:block}
+  #frame{position:fixed;inset:6px;border:3px solid rgba(255,176,96,.85);pointer-events:none;z-index:5}
+  #frame i{position:absolute;width:26px;height:26px;border:3px solid rgba(255,224,190,.95)}
+  #frame i.tl{left:-2px;top:-2px;border-right:0;border-bottom:0}#frame i.tr{right:-2px;top:-2px;border-left:0;border-bottom:0}
+  #frame i.bl{left:-2px;bottom:-2px;border-right:0;border-top:0}#frame i.br{right:-2px;bottom:-2px;border-left:0;border-top:0}
+  #caption{position:fixed;left:48px;bottom:60px;max-width:min(30vw,420px);z-index:6;opacity:0;transition:opacity .6s}
+  #caption.on{opacity:1}
+  #caption .rule{font-size:12px;letter-spacing:.35em;color:#ffb270;margin-bottom:8px}
+  #caption h1{font-size:26px;font-weight:500;margin:0 0 6px;letter-spacing:.02em}
+  #caption .sub{font-size:13px;color:#d9c3a8;margin-bottom:12px}
+  #caption .hint{font-size:13px;color:#ffd9a0;opacity:.85}
+  #caption .credit{font-size:10px;color:#9b876e;margin-top:12px;line-height:1.5}
+  #title{position:fixed;left:0;right:0;top:40px;text-align:center;z-index:6;transition:opacity .6s}
+  #title .t{font-size:13px;letter-spacing:.5em;color:#ffb270}
+  #title h2{font-size:28px;font-weight:500;margin:8px 0 0}
+  #title .n{font-size:13px;color:#b8a089;margin-top:6px;letter-spacing:.1em}
+  #status{position:fixed;right:28px;top:22px;z-index:6;font-size:11px;color:#8b7962;display:flex;gap:10px;align-items:center}
+  #status b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5a3a2a}
+  #status b.on{background:#ffb060;box-shadow:0 0 8px #ffb060}
+  #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s;z-index:9}
+  #fade.on{opacity:1}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#050302;z-index:10;font-size:14px;letter-spacing:.3em;color:#d9c3a8}
+  #loading.off{display:none}
+  #help{position:fixed;left:0;right:0;bottom:22px;text-align:center;font-size:12px;color:#7d6a55;z-index:6;letter-spacing:.15em}
+</style>
+<style>#frame,#title,#caption,#orient,#cursor,#status,#help,.fid{display:none!important}</style></head>
+<body>
+<img class="fid" id="fid1" src="./fid/dnt1.png" alt=""><img class="fid" id="fid2" src="./fid/dnt2.png" alt=""><img class="fid" id="fid3" src="./fid/dnt3.png" alt=""><img class="fid" id="fid4" src="./fid/dnt4.png" alt="">
+<div id="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div id="title"><div class="t">만지지 마시오</div><h2 id="galleryTitle">—</h2><div class="n" id="galleryNo"></div></div>
+<div id="caption"><div class="rule" id="cRule"></div><h1 id="cTitle"></h1><div class="sub" id="cSub"></div><div class="hint" id="cHint"></div><div class="credit" id="cCredit"></div></div>
+<button id="orient" title="세로/가로 전환">가로 화면</button>
+<div id="cursor"></div>
+<div id="status"><span id="stLens">렌즈 대기</span><b id="dotLens"></b><span id="stNet">서버</span><b id="dotNet"></b></div>
+<div id="help">트랙패드로 좌우로 넘기고 · 클릭하면 들어갑니다 · 두 손가락 아래로 쓸거나 Backspace 로 나옵니다</div>
+<div id="fade"></div>
+<div id="loading"><div>만지지 마시오</div><div id="loadingText">유물을 불러오는 중</div></div>
+<script type="module" src="./app.js"></script>
+<script>const focusN=+new URLSearchParams(location.search).get('step')||0;setTimeout(()=>{for(let i=0;i<focusN;i++)setTimeout(()=>dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'})),i*700)},14000)</script></body>
+</html>

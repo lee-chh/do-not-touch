@@ -1,0 +1,58 @@
+name: Lens
+options:
+  bundleIdPrefix: kr.bongani
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "2"
+    SUPPORTS_MACCATALYST: NO
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""   # 본인 Apple 개발자 팀 ID를 넣는다
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "5"
+targets:
+  Lens:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lens/Sources
+      - path: Lens/Resources
+    info:
+      path: Lens/Info.plist
+      properties:
+        CFBundleDisplayName: 만지지 마시오
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        UILaunchScreen:
+          UIImageRespectsSafeAreaInsets: false
+        UIUserInterfaceStyle: Dark
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities: [arkit]
+        NSCameraUsageDescription: 카메라 화면 위에 전시 콘텐츠를 겹쳐 보여 주고, 금관 체험에서는 얼굴 위치를 찾아 금관을 씌웁니다. 영상과 얼굴 정보는 저장하거나 전송하지 않습니다.
+        NSMicrophoneUsageDescription: 주변 소리의 크기에 따라 화면이 반응합니다. 소리는 저장하거나 전송하지 않습니다.
+        NSMotionUsageDescription: 아이패드의 기울기에 따라 화면이 움직입니다.
+        NSLocalNetworkUsageDescription: 같은 네트워크의 전시 서버에서 콘텐츠를 불러옵니다.
+        NSBonjourServices: [_dnt-exhibit._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.bongani.Lens
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "2"

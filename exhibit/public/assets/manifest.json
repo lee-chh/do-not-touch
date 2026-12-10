@@ -1,0 +1,236 @@
+{
+  "bangasa": {
+    "format": "packed",
+    "json": "bangasa/bangasa.json",
+    "color": "bangasa/bangasa_col.jpg",
+    "normal": "bangasa/bangasa_nor.jpg",
+    "up": "Z",
+    "units": "mm",
+    "bbox": [
+      [
+        -154.754,
+        -211.911,
+        -1.484
+      ],
+      [
+        179.904,
+        178.264,
+        817.941
+      ]
+    ],
+    "height_mm": 819.42,
+    "file_y_span_mm": 390.17,
+    "note": "Z-up in file: height = bmax.z-bmin.z = 819.4 mm. Swift decoder swaps axes for name=='bangasa' (file Z -> Y). Do the same: Y_three = Z_file.",
+    "credit": "국립중앙박물관 3D(본관2789), 공공누리 1유형"
+  },
+  "sundial": {
+    "format": "packed",
+    "json": "sundial/sundial.json",
+    "color": "sundial/sundial_col.jpg",
+    "normal": "sundial/sundial_nor.jpg",
+    "up": "Y",
+    "units": "mm",
+    "bbox": [
+      [
+        -121.327,
+        -1.041,
+        -120.807
+      ],
+      [
+        121.335,
+        120.257,
+        121.744
+      ]
+    ],
+    "height_mm": 121.3,
+    "credit": "국립중앙박물관 3D, 공공누리 1유형"
+  },
+  "gima": {
+    "format": "packed",
+    "parts": [
+      {
+        "json": "gima/gima_main.json",
+        "color": "gima/gima_main_col.jpg",
+        "bbox": [
+          [
+            -157.305,
+            -0.986,
+            -55.728
+          ],
+          [
+            134.257,
+            230.585,
+            55.612
+          ]
+        ]
+      },
+      {
+        "json": "gima/gima_servant.json",
+        "color": "gima/gima_servant_col.jpg",
+        "bbox": [
+          [
+            -138.456,
+            0.114,
+            -49.573
+          ],
+          [
+            123.683,
+            211.039,
+            49.638
+          ]
+        ]
+      }
+    ],
+    "up": "Y",
+    "units": "mm",
+    "note": "Two separate artifacts (주인상 23.1cm, 하인상 21.1cm tall); no normal maps. Place side by side.",
+    "credit": "국립중앙박물관 3D, 공공누리 1유형"
+  },
+  "incense": {
+    "format": "obj",
+    "parts": [
+      {
+        "obj": "incense/duk002990_001_30000.obj",
+        "color": "incense/duk002990_001_30000.jpg",
+        "normal": "incense/duk002990_001_30000_nor.jpg",
+        "role": "body+stand",
+        "bbox": [
+          [
+            -59.028,
+            0.096,
+            -68.593
+          ],
+          [
+            57.285,
+            99.384,
+            58.969
+          ]
+        ]
+      },
+      {
+        "obj": "incense/duk002990_002_30000.obj",
+        "color": "incense/duk002990_002_30000.jpg",
+        "normal": "incense/duk002990_002_30000_nor.jpg",
+        "role": "lid",
+        "bbox": [
+          [
+            -36.626,
+            87.746,
+            -36.444
+          ],
+          [
+            34.672,
+            154.974,
+            35.335
+          ]
+        ]
+      }
+    ],
+    "up": "Y",
+    "units": "mm",
+    "height_mm": 154.9,
+    "note": "Both OBJs share one coordinate frame: lid already sits on body (lid y 87.7..155). Ignore .mtl; assign textures manually.",
+    "credit": "국립중앙박물관 3D, 공공누리 1유형"
+  },
+  "yeonga": {
+    "format": "ply",
+    "ply": "yeonga/yeonga.ply",
+    "up": "Z",
+    "units": "mm",
+    "bbox": [
+      [
+        -41.9,
+        -29,
+        0.06
+      ],
+      [
+        43.3,
+        30.6,
+        160.1
+      ]
+    ],
+    "height_mm": 160.0,
+    "back_photo": "yeonga/back_crop.jpg",
+    "back_photo_full": "yeonga/yeonga_back_01.jpg",
+    "front_photo": "yeonga/yeonga_front_02.jpg",
+    "note": "Binary big-endian PLY, 135,654 verts, no vertex color/UV. back_crop = 광배 back face, crop box (475,490,1550,1985) in 2000x3000 original px.",
+    "credit": "국립중앙박물관 3D, 공공누리 1유형"
+  },
+  "bell": {
+    "format": "gltf",
+    "gltf": "bell/scene.gltf",
+    "up": "Y (after gltf node transforms)",
+    "bbox": [
+      [
+        -1.336,
+        0.017,
+        -1.398
+      ],
+      [
+        1.452,
+        4.486,
+        1.416
+      ]
+    ],
+    "suggested_scale_to_m": 0.82,
+    "note": "World bbox after node chain (net scale 1). Height 4.47 units vs real 3.66 m; width 2.79 vs mouth 2.27 m -> x0.82. Base at y~0, centered on XZ.",
+    "credit": "국가유산청 Korea Heritage Service, CC BY 4.0"
+  },
+  "beam": {
+    "format": "gltf",
+    "gltf": "beam/scene.gltf",
+    "up": "Y (beam lies horizontal along Z)",
+    "bbox": [
+      [
+        -0.241,
+        -0.274,
+        -1.096
+      ],
+      [
+        0.241,
+        0.275,
+        1.099
+      ]
+    ],
+    "suggested_scale_to_m": 1.37,
+    "note": "World length 2.195 units (mesh in cm x0.01 = m). If true length ~3 m use 1.37; if units are already meters use 1.0. Centered at origin.",
+    "credit": "국가유산청 Korea Heritage Service, CC BY 4.0"
+  },
+  "chart": {
+    "format": "gltf",
+    "gltf": "chart/scene.gltf",
+    "source": "reproduction_of_celestial_chart_stone (original 1395 stone folder not present)",
+    "up": "Y",
+    "bbox": [
+      [
+        -0.843,
+        -1.489,
+        -0.56
+      ],
+      [
+        0.747,
+        0.922,
+        0.19
+      ]
+    ],
+    "suggested_scale_to_m": 0.875,
+    "note": "World span 1.59 x 2.41 x 0.75 (likely includes pedestal/base, hence depth 0.75). Height 2.41 vs real 2.11 m -> ~0.875 (width-based 0.77). Not centered: y from -1.49; recenter by bbox. Textures: diffuse jpeg, specularGlossiness, normal, occlusion (all 2048).",
+    "rubbing": "chart/rubbing.jpg",
+    "rubbing_lines": "chart/rubbing_lines.png",
+    "rubbing_size": [
+      2048,
+      3940
+    ],
+    "chart_circle": {
+      "cx": 0.453,
+      "cy": 0.39,
+      "r": 0.296,
+      "r_relative_to": "image width",
+      "approx": true
+    },
+    "photo": "chart/photo.jpg",
+    "credit": "국가유산청 Korea Heritage Service, CC BY 4.0",
+    "rubbing_credit": "Kyoto University Rare Materials Digital Archive / Adapted",
+    "photo_credit": "국가유산청 국가유산포털, 공공누리 1유형"
+  }
+}
