@@ -100,15 +100,15 @@ flowchart LR
 
 ## 저장소 구성
 
-```
-exhibit/     웹 전시(Node 서버 + Three.js). 모니터 화면 stage, iPad 화면 lens, 체험 9종 scenes, 변환한 에셋 assets
-mac-app/     전시 맥 앱(Swift, XcodeGen). 서버와 모니터 창을 앱 하나로, Bonjour 알림, 관람 기록·방명록 저장
-ipad-lens/   iPad 렌즈 앱(UIKit + ARKit + WKWebView, XcodeGen). 기울기·마이크·얼굴·손 추적을 웹 화면에 넘김
-console/     원격 콘솔(정적 HTML + Supabase). 관람 기록·방명록 보기, 전시가 끝난 뒤 정지
-docs/        README 이미지, 전시 결과 보고서
-```
+| 폴더 | 내용 |
+|---|---|
+| [`exhibit/`](exhibit/README.md) | 웹 전시(Node 서버 + Three.js). 모니터 화면 `stage`, iPad 화면 `lens`, 체험 9종 `scenes`, 변환한 에셋 `assets` |
+| [`mac-app/`](mac-app/README.md) | 전시 맥 앱(Swift, XcodeGen). 서버와 모니터 창을 앱 하나로, Bonjour 알림, 관람 기록·방명록 저장 |
+| [`ipad-lens/`](ipad-lens/README.md) | iPad 렌즈 앱(UIKit + ARKit + WKWebView, XcodeGen). 기울기·마이크·얼굴·손 추적을 웹 화면에 넘김 |
+| [`console/`](console/README.md) | 원격 콘솔(정적 HTML + Supabase). 관람 기록·방명록 보기, 전시가 끝난 뒤 정지 |
+| [`docs/`](docs) | README 이미지, 전시 결과 보고서 |
 
-폴더마다 자세한 README가 있습니다: [exhibit](exhibit/README.md) · [mac-app](mac-app/README.md) · [ipad-lens](ipad-lens/README.md) · [console](console/README.md)
+폴더 이름을 누르면 폴더마다 자세한 설명(README)이 열립니다.
 
 ## 실행해 보기
 
