@@ -14,7 +14,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Visits](https://img.shields.io/badge/%EA%B4%80%EB%9E%8C-107%ED%9A%8C-8C6A3F)](docs/exhibition-report.pdf)
 
-[작품 소개](https://2026atc.com/works/3) · [전시 결과 보고서](docs/exhibition-report.pdf) · [실행해 보기](#실행해-보기) · [English](#english)
+[작품 소개](https://2026atc.com/works/3) · [홍보 영상](https://vimeo.com/1245834247) · [전시 결과 보고서](docs/exhibition-report.pdf) · [실행해 보기](#실행해-보기) · [English](#english)
 
 </div>
 
@@ -28,6 +28,7 @@
 
 ## 목차
 
+- [영상](#영상)
 - [9점의 유물](#9점의-유물)
 - [어떻게 동작하나](#어떻게-동작하나)
 - [전시 기록](#전시-기록)
@@ -35,6 +36,15 @@
 - [실행해 보기](#실행해-보기)
 - [기술](#기술)
 - [출처와 이용 조건](#출처와-이용-조건)
+
+## 영상
+
+<p align="center">
+  <a href="https://vimeo.com/1245834247"><img src="docs/images/promo-video.jpg" width="720" alt="홍보 영상 보기(Vimeo, 1분)"></a><br>
+  <sub>그림을 누르면 Vimeo에서 홍보 영상(1분)이 열린다. 개막 전에 만들어 유물이 7점으로 나온다.</sub>
+</p>
+
+전시장에서 튜토리얼 앞에 틀었던 짧은 영상(19초)도 볼 수 있습니다: [가로판](exhibit/public/assets/promo_video/landscape.mp4) · [세로판](exhibit/public/assets/promo_video/portrait.mp4)
 
 ## 9점의 유물
 
@@ -162,6 +172,6 @@ macOS 13 이상, Node 20 이상, iPadOS 17 이상(ARKit)이 필요하고, 금관
 
 **Do Not Touch** is an interactive exhibition shown at 2026 ATC (Sogang University, Seoul, Nov 26–29, 2026).
 Nine real 3D scans of Korean artifacts — a sundial, a bronze bell, a gold crown, a water clock and more — stand still on a portrait monitor like museum pieces, each labelled with what you must *not* do to it.
-Pick one with the trackpad, raise the iPad, and the same artifact appears in your hands: strike the bell, blow incense through the censer lid, wear the crown with face tracking. Whatever you do on the iPad happens on the monitor too.
+Pick one with the trackpad, raise the iPad, and the same artifact appears in your hands: strike the bell, blow incense through the censer lid, wear the crown with face tracking. Whatever you do on the iPad happens on the monitor too. [Watch the one-minute promo on Vimeo](https://vimeo.com/1245834247), made before the opening, when the piece had seven artifacts.
 
 Built with Three.js (no build step), a Node/Swift WebSocket relay with Bonjour discovery, and an iPad app (UIKit + ARKit + WKWebView) that passes motion, microphone, face and hand tracking to the web scene. Over four days the piece logged 107 visits (median 1 min 47 s of active play). Scan data come from the National Museum of Korea and the Korea Heritage Service under their open licenses listed above.
