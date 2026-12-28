@@ -44,7 +44,10 @@
   <sub>그림을 누르면 Vimeo에서 홍보 영상(1분)이 열린다. 개막 전에 만들어 유물이 7점으로 나온다.</sub>
 </p>
 
-전시장에서 튜토리얼 앞에 틀었던 짧은 영상(19초)도 볼 수 있습니다: [가로판](exhibit/public/assets/promo_video/landscape.mp4) · [세로판](exhibit/public/assets/promo_video/portrait.mp4)
+<p align="center">
+  <img src="docs/images/exhibit-intro.gif" width="720" alt="전시장에서 입장 직후 틀었던 19초 영상"><br>
+  <sub>전시장에서 관람객이 입장하면 튜토리얼 바로 앞에 나오던 영상(19초). 원본 파일 받기: <a href="exhibit/public/assets/promo_video/landscape.mp4?raw=true">가로판</a> · <a href="exhibit/public/assets/promo_video/portrait.mp4?raw=true">세로판</a></sub>
+</p>
 
 ## 9점의 유물
 
